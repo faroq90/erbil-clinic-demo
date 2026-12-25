@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فاخر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #fbf8f1;
+      --bg-card: rgba(255, 253, 248, 0.96);
+      --bg-soft: rgba(243, 237, 224, 0.92);
+      --ink-main: #1f2421;
+      --ink-muted: #555c57;
+      --jade: #2b6e5b;
+      --jade-dark: #1d4e40;
+      --jade-soft: rgba(43, 110, 91, 0.12);
+      --cinnabar: #b54534;
+      --whatsapp: #1f8a4c;
+      --border-soft: rgba(141, 103, 72, 0.22);
+      --shadow-soft: 0 10px 28px rgba(31, 36, 33, 0.06);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans Arabic', 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
+      background-color: var(--bg-paper);
+      color: var(--ink-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(251, 248, 241, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .lang-strip {
+      background: var(--bg-soft);
+      padding: 10px 12px;
+    }
+
+    .lang-list {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border-soft);
+      background: #fffdf8;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--jade);
+      color: #fffdf8;
+      border-color: var(--jade);
+    }
+
+    .btn-primary, .btn-secondary, .btn-whatsapp {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-md);
+      padding: 10px 15px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      max-width: 100%;
+    }
+
+    .btn-primary { background: var(--cinnabar); color: #fffdf8; }
+    .btn-primary:hover { background: #9b3829; }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--jade-dark);
+      border: 1px solid rgba(43, 110, 91, 0.35);
+    }
+
+    .btn-whatsapp { background: var(--whatsapp); color: #fffdf8; padding: 11px 16px; font-size: 0.92rem; }
+    .btn-whatsapp:hover { background: #176d3b; }
+
+    .hero-section { max-width: 1120px; margin: 0 auto; padding: 48px 16px 14px; }
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 32px 20px 26px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-title {
+      font-family: 'Noto Naskh Arabic', serif;
+      font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+      line-height: 1.42;
+      color: var(--ink-main);
+      margin-bottom: 18px;
+    }
+
+    .hero-title span { color: var(--jade); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .section-block { max-width: 1120px; margin: 0 auto; padding: 14px 16px 28px; }
+    .section-head { text-align: center; max-width: 700px; margin: 0 auto 14px; }
+    .section-title { font-family: 'Noto Naskh Arabic', serif; font-size: clamp(1.4rem, 2.4vw, 1.95rem); color: var(--ink-main); }
+
+    .pains-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; }
+    .pain-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .pain-num {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--jade-soft);
+      color: var(--jade-dark);
+      font-weight: 700;
+      direction: ltr;
+      margin-bottom: 6px;
+    }
+
+    .pain-card h3 { font-size: 1.02rem; color: var(--ink-main); }
+
+    #booking { padding-top: 46px; }
+
+    .booking-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
+    .booking-card, .contact-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px 22px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .form-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 12px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-soft);
+      background: #fffdf8;
+      color: var(--ink-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .form-group textarea { min-height: 92px; resize: vertical; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .booking-confirm {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--jade-soft);
+      border: 1px solid rgba(43, 110, 91, 0.35);
+      color: var(--jade-dark);
+      font-size: 0.92rem;
+      font-weight: 600;
+      display: none;
+      white-space: pre-line;
+    }
+
+    .dual-wa-box { margin-top: 10px; display: none; flex-direction: column; gap: 8px; }
+
+    .phone-list-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin: 12px 0 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .phone-number { font-size: 1.2rem; font-weight: 700; color: var(--cinnabar); direction: ltr; }
+    .wa-prompt-note { font-size: 0.9rem; font-weight: 600; color: var(--ink-main); margin-bottom: 10px; text-align: center; }
+    .side-actions { display: flex; flex-direction: column; gap: 10px; }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-soft);
+      padding: 20px 16px;
+      text-align: center;
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 900px) { .booking-grid { grid-template-columns: 1fr; } }
+
+    @media (max-width: 640px) {
+      .form-row { grid-template-columns: 1fr; }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-secondary,
+      .form-actions .btn-primary,
+      .form-actions .btn-whatsapp {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="lang-strip">
+      <div class="lang-list" id="langBar" role="navigation" aria-label="Language Selector">
+        <button type="button" class="lang-btn active" data-lang="ku">کوردی</button>
+        <button type="button" class="lang-btn" data-lang="ar">العربي</button>
+        <button type="button" class="lang-btn" data-lang="fa">فارسی</button>
+        <button type="button" class="lang-btn" data-lang="hi">هیندی</button>
+        <button type="button" class="lang-btn" data-lang="en">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-section">
+      <div class="hero-card">
+        <h1 class="hero-title" id="heroTitle">
+          <span>فاخر</span> بۆ چارەسەری سروشتی بەشێوازی چینی لە هەولێر بە پێنج زمان بۆ چارەخوازان
+        </h1>
+
+        <div class="hero-actions">
+          <a href="#pains" class="btn-secondary" id="heroSecondaryBtn">لیستی ئازارەکان</a>
+          <a href="#booking" class="btn-primary" id="heroPrimaryBtn">فۆڕمی نۆرەگرتن</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="pains">
+      <div class="section-head">
+        <h2 class="section-title" id="painsTitle">بۆ چارەسەرکردن ئازاری :</h2>
+      </div>
+      <div class="pains-grid" id="painsGrid"></div>
+    </section>
+
+    <section class="section-block" id="booking">
+      <div class="section-head">
+        <h2 class="section-title" id="bookingTitle">پرسیار و نۆرەگرتن</h2>
+      </div>
+
+      <div class="booking-grid">
+        <form class="booking-card" id="bookingForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="qFullName" id="lblFullName">ناوی تەواو</label>
+              <input type="text" id="qFullName" required />
+            </div>
+
+            <div class="form-group">
+              <label for="qAge" id="lblAge">تەمەن</label>
+              <input type="number" id="qAge" min="1" max="120" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="qPain" id="lblPainSelect">جۆری ئازار</label>
+            <select id="qPain"></select>
+          </div>
+
+          <div class="form-group">
+            <label for="qSurgery" id="lblSurgery">ئایا نەشتەرگەری کردووە؟</label>
+            <select id="qSurgery" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="qHeart" id="lblHeart">ئایا نەخۆشی دڵی هەیە؟</label>
+            <select id="qHeart" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="qBpDiabetes" id="lblBpDiabetes">ئایا فشاری خوێن و شەکرە هەیە؟</label>
+            <select id="qBpDiabetes" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="qNotes" id="lblNotes">تێبینی و ڕوونکردنەوەی زیاتر</label>
+            <textarea id="qNotes" placeholder="بۆ نموونە: لای چەپی سەرم ئازاری هەیە..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="submitBtn">تۆمارکردن</button>
+            <button type="button" class="btn-whatsapp" id="submitWaBothBtn">ناردن بۆ هەردوو واتساپ</button>
+          </div>
+
+          <div class="booking-confirm" id="bookingConfirm" role="status" aria-live="polite"></div>
+
+          <div class="dual-wa-box" id="dualWaBox">
+            <a href="https://wa.me/9647704011413" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" id="sendWa1">کردنەوەی واتساپی ١ — 07704011413</a>
+            <a href="https://wa.me/9647504790390" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" id="sendWa2">کردنەوەی واتساپی ٢ — 07504790390</a>
+          </div>
+        </form>
+
+        <aside class="contact-card">
+          <h3 id="contactTitle">پەیوەندی</h3>
+
+          <div class="phone-list-box">
+            <span class="phone-number">07704011413</span>
+            <span class="phone-number">07504790390</span>
+          </div>
+
+          <p class="wa-prompt-note" id="waPromptNote">پەیامەکەت لێرە بنووسە</p>
+
+          <div class="side-actions">
+            <a href="https://wa.me/9647704011413" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" id="waBtn1">نۆرەگرتن لە ڕێگەی واتساپ — 07704011413</a>
+            <a href="https://wa.me/9647504790390" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" id="waBtn2">نۆرەگرتن لە ڕێگەی واتساپ — 07504790390</a>
+            <button type="button" class="btn-secondary" id="copyPhoneBtn">کۆپیکردنی ژمارەکان</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p id="footerText">فاخر</p>
+  </footer>
+
+  <script>
+    const PHONES = ["07704011413", "07504790390"];
+    const WA_BASE_1 = "https://wa.me/9647704011413";
+    const WA_BASE_2 = "https://wa.me/9647504790390";
+
+    const DATA = {
+      ku: {
+        dir: "rtl", lang: "ckb", seal: "فا", brandName: "فاخر",
+        heroTitle: "<span>فاخر</span> بۆ چارەسەری سروشتی بەشێوازی چینی لە هەولێر بە پێنج زمان بۆ چارەخوازان",
+        heroPrimaryBtn: "فۆڕمی نۆرەگرتن", heroSecondaryBtn: "لیستی ئازارەکان",
+        painsTitle: "بۆ چارەسەرکردن ئازاری :",
+        pains: ["ژانە سەر", "سڕبوونی دەست", "شان و مل", "پشت", "ئەژنۆ", "کێش"],
+        bookingTitle: "پرسیار و نۆرەگرتن",
+        lblFullName: "ناوی تەواو", lblAge: "تەمەن", lblPainSelect: "جۆری ئازار",
+        lblSurgery: "ئایا نەشتەرگەری کردووە؟", lblHeart: "ئایا نەخۆشی دڵی هەیە؟", lblBpDiabetes: "ئایا فشاری خوێن و شەکرە هەیە؟",
+        lblNotes: "تێبینی و ڕوونکردنەوەی زیاتر",
+        notesPlaceholder: "بۆ نموونە: لای چەپی سەرم ئازاری هەیە...",
+        yesNoOptions: ["نەخێر", "بەڵێ"],
+        submitBtn: "تۆمارکردن", submitWaBothBtn: "ناردن بۆ هەردوو واتساپ",
+        sendWa1: "کردنەوەی واتساپی ١ — 07704011413",
+        sendWa2: "کردنەوەی واتساپی ٢ — 07504790390",
+        contactTitle: "پەیوەندی", waPromptNote: "پەیامەکەت لێرە بنووسە",
+        waBtn1: "نۆرەگرتن لە ڕێگەی واتساپ — 07704011413",
+        waBtn2: "نۆرەگرتن لە ڕێگەی واتساپ — 07504790390",
+        copyPhoneBtn: "کۆپیکردنی ژمارەکان", copiedMsg: "کۆپی کرا", footerText: "فاخر",
+        confirmText: (name, age, pain, surgery, heart, bp, notes) =>
+          `تۆمار کرا: ${name} (${age}) | ${pain} | نەشتەرگەری: ${surgery} | دڵ: ${heart} | فشاری خوێن و شەکرە: ${bp}${notes ? `\nتێبینی: ${notes}` : ""}`
+      },
+      ar: {
+        dir: "rtl", lang: "ar", seal: "فا", brandName: "فاخر",
+        heroTitle: "<span>فاخر</span> للعلاج الطبيعي بالطريقة الصينية في أربيل بخمس لغات للمراجعين",
+        heroPrimaryBtn: "نموذج الحجز", heroSecondaryBtn: "قائمة الآلام",
+        painsTitle: "لعلاج آلام :",
+        pains: ["الصداع", "تنميل اليد", "الكتف والرقبة", "الظهر", "الركبة", "الوزن"],
+        bookingTitle: "الأسئلة والحجز",
+        lblFullName: "الاسم الكامل", lblAge: "العمر", lblPainSelect: "نوع الألم",
+        lblSurgery: "هل سبق إجراء عملية جراحية؟", lblHeart: "هل يوجد مرض في القلب؟", lblBpDiabetes: "هل يوجد ضغط دم أو سكري؟",
+        lblNotes: "ملاحظات وتفاصيل إضافية",
+        notesPlaceholder: "مثال: الألم في الجهة اليسرى من الرأس...",
+        yesNoOptions: ["لا", "نعم"],
+        submitBtn: "إرسال", submitWaBothBtn: "إرسال إلى رقمي واتساب",
+        sendWa1: "فتح واتساب ١ — 07704011413",
+        sendWa2: "فتح واتساب ٢ — 07504790390",
+        contactTitle: "التواصل", waPromptNote: "اكتب رسالتك هنا",
+        waBtn1: "حجز عبر واتساب — 07704011413",
+        waBtn2: "حجز عبر واتساب — 07504790390",
+        copyPhoneBtn: "نسخ الأرقام", copiedMsg: "تم النسخ", footerText: "فاخر",
+        confirmText: (name, age, pain, surgery, heart, bp, notes) =>
+          `تم التسجيل: ${name} (${age}) | ${pain} | الجراحة: ${surgery} | القلب: ${heart} | الضغط والسكري: ${bp}${notes ? `\nملاحظات: ${notes}` : ""}`
+      },
+      fa: {
+        dir: "rtl", lang: "fa", seal: "فا", brandName: "فاخر",
+        heroTitle: "<span>فاخر</span> برای درمان طبیعی به روش چینی در اربیل به پنج زبان برای مراجعان",
+        heroPrimaryBtn: "فرم رزرو", heroSecondaryBtn: "لیست دردها",
+        painsTitle: "برای درمان درد :",
+        pains: ["سردرد", "بی‌حسی دست", "شانه و گردن", "کمر و پشت", "زانو", "وزن"],
+        bookingTitle: "پرسش و رزرو",
+        lblFullName: "نام و نام خانوادگی", lblAge: "سن", lblPainSelect: "مورد درد",
+        lblSurgery: "آیا سابقه جراحی دارد؟", lblHeart: "آیا بیماری قلبی دارد؟", lblBpDiabetes: "آیا فشار خون و دیابت دارد؟",
+        lblNotes: "توضیحات اضافه",
+        notesPlaceholder: "مثلاً: سمت چپ سرم درد می‌کند...",
+        yesNoOptions: ["خیر", "بله"],
+        submitBtn: "ثبت", submitWaBothBtn: "ارسال به هر دو واتساپ",
+        sendWa1: "باز کردن واتساپ ۱ — 07704011413",
+        sendWa2: "باز کردن واتساپ ۲ — 07504790390",
+        contactTitle: "تماس", waPromptNote: "پیام خود را اینجا بگذارید",
+        waBtn1: "رزرو از طریق واتساپ — 07704011413",
+        waBtn2: "رزرو از طریق واتساپ — 07504790390",
+        copyPhoneBtn: "کپی شماره‌ها", copiedMsg: "کپی شد", footerText: "فاخر",
+        confirmText: (name, age, pain, surgery, heart, bp, notes) =>
+          `ثبت شد: ${name} (${age}) | ${pain} | جراحی: ${surgery} | قلب: ${heart} | فشار خون و دیابت: ${bp}${notes ? `\nتوضیحات: ${notes}` : ""}`
+      },
+      hi: {
+        dir: "ltr", lang: "hi", seal: "फा", brandName: "फ़ाख़र",
+        heroTitle: "एर्बिल में <span>फ़ाख़र</span> — पांच भाषाओं में चीनी पद्धति से प्राकृतिक उपचार",
+        heroPrimaryBtn: "बुकिंग फ़ॉर्म", heroSecondaryBtn: "दर्द सूची",
+        painsTitle: "दर्द के उपचार के लिए :",
+        pains: ["सिरदर्द", "हाथ का सुन्न होना", "कंधा और गर्दन", "पीठ", "घुटना", "वजन"],
+        bookingTitle: "प्रश्न और बुकिंग",
+        lblFullName: "पूरा नाम", lblAge: "आयु", lblPainSelect: "दर्द का प्रकार",
+        lblSurgery: "क्या सर्जरी हुई है?", lblHeart: "क्या हृदय रोग है?", lblBpDiabetes: "क्या रक्तचाप और मधुमेह है?",
+        lblNotes: "अतिरिक्त विवरण",
+        notesPlaceholder: "जैसे: सिर के बाईं ओर दर्द है...",
+        yesNoOptions: ["नहीं", "हाँ"],
+        submitBtn: "भेजें", submitWaBothBtn: "दोनों व्हाट्सएप पर भेजें",
+        sendWa1: "व्हाट्सएप १ खोलें — 07704011413",
+        sendWa2: "व्हाट्सएप २ खोलें — 07504790390",
+        contactTitle: "संपर्क", waPromptNote: "अपना संदेश यहाँ लिखें",
+        waBtn1: "व्हाट्सएप से बुकिंग — 07704011413",
+        waBtn2: "व्हाट्सएप से बुकिंग — 07504790390",
+        copyPhoneBtn: "नंबर कॉपी करें", copiedMsg: "कॉपी हुआ", footerText: "फ़ाख़र",
+        confirmText: (name, age, pain, surgery, heart, bp, notes) =>
+          `दर्ज हुआ: ${name} (${age}) | ${pain} | सर्जरी: ${surgery} | हृदय: ${heart} | बीपी/शुगर: ${bp}${notes ? `\nविवरण: ${notes}` : ""}`
+      },
+      en: {
+        dir: "ltr", lang: "en", seal: "FA", brandName: "Fakher",
+        heroTitle: "<span>Fakher</span> Natural Chinese Treatment in Erbil in Five Languages",
+        heroPrimaryBtn: "Booking Form", heroSecondaryBtn: "Pain List",
+        painsTitle: "For treating pain in :",
+        pains: ["Headache", "Hand Numbness", "Shoulder & Neck", "Back", "Knee", "Weight"],
+        bookingTitle: "Questions & Booking",
+        lblFullName: "Full Name", lblAge: "Age", lblPainSelect: "Pain Area",
+        lblSurgery: "Has had surgery?", lblHeart: "Has heart disease?", lblBpDiabetes: "Has blood pressure and diabetes?",
+        lblNotes: "Additional Details",
+        notesPlaceholder: "e.g., pain on the left side of my head...",
+        yesNoOptions: ["No", "Yes"],
+        submitBtn: "Submit", submitWaBothBtn: "Send to Both WhatsApp Numbers",
+        sendWa1: "Open WhatsApp 1 — 07704011413",
+        sendWa2: "Open WhatsApp 2 — 07504790390",
+        contactTitle: "Contact", waPromptNote: "Leave your message here",
+        waBtn1: "Book via WhatsApp — 07704011413",
+        waBtn2: "Book via WhatsApp — 07504790390",
+        copyPhoneBtn: "Copy Numbers", copiedMsg: "Copied", footerText: "Fakher",
+        confirmText: (name, age, pain, surgery, heart, bp, notes) =>
+          `Saved: ${name} (${age}) | ${pain} | Surgery: ${surgery} | Heart: ${heart} | BP & Diabetes: ${bp}${notes ? `\nNotes: ${notes}` : ""}`
+      }
+    };
+
+    let currentLang = "ku";
+    let lastSummary = "";
+
+    function fillSelectByIndex(selectEl, labels) {
+      const prevIndex = selectEl.selectedIndex >= 0 ? selectEl.selectedIndex : 0;
+      selectEl.innerHTML = "";
+      labels.forEach((label, i) => {
+        const el = document.createElement("option");
+        el.value = String(i);
+        el.textContent = label;
+        selectEl.appendChild(el);
+      });
+      selectEl.selectedIndex = Math.min(prevIndex, labels.length - 1);
+    }
+
+    function updateWaLinks(text) {
+      const encoded = text ? `?text=${encodeURIComponent(text)}` : "";
+      document.getElementById("waBtn1").href = WA_BASE_1 + encoded;
+      document.getElementById("waBtn2").href = WA_BASE_2 + encoded;
+      document.getElementById("sendWa1").href = WA_BASE_1 + encoded;
+      document.getElementById("sendWa2").href = WA_BASE_2 + encoded;
+    }
+
+    function getFormSummary() {
+      const t = DATA[currentLang] || DATA.ku;
+      const name = document.getElementById("qFullName").value.trim() || "-";
+      const age = document.getElementById("qAge").value.trim() || "-";
+      const pain = t.pains[document.getElementById("qPain").selectedIndex] || t.pains[0];
+      const surgery = t.yesNoOptions[document.getElementById("qSurgery").selectedIndex] || t.yesNoOptions[0];
+      const heart = t.yesNoOptions[document.getElementById("qHeart").selectedIndex] || t.yesNoOptions[0];
+      const bp = t.yesNoOptions[document.getElementById("qBpDiabetes").selectedIndex] || t.yesNoOptions[0];
+      const notes = document.getElementById("qNotes").value.trim();
+      return t.confirmText(name, age, pain, surgery, heart, bp, notes);
+    }
+
+    function renderPage() {
+      const t = DATA[currentLang] || DATA.ku;
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = t.dir;
+
+      document.getElementById("heroTitle").innerHTML = t.heroTitle;
+      document.getElementById("heroPrimaryBtn").textContent = t.heroPrimaryBtn;
+      document.getElementById("heroSecondaryBtn").textContent = t.heroSecondaryBtn;
+      document.getElementById("painsTitle").textContent = t.painsTitle;
+
+      const painsGrid = document.getElementById("painsGrid");
+      const painSelect = document.getElementById("qPain");
+      const selectedPainIndex = painSelect.selectedIndex >= 0 ? painSelect.selectedIndex : 0;
+
+      painsGrid.innerHTML = "";
+      painSelect.innerHTML = "";
+
+      t.pains.forEach((label, idx) => {
+        const card = document.createElement("article");
+        card.className = "pain-card";
+        card.innerHTML = `<div class="pain-num">${idx + 1}</div><h3>${label}</h3>`;
+        painsGrid.appendChild(card);
+
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = label;
+        painSelect.appendChild(opt);
+      });
+      painSelect.selectedIndex = Math.min(selectedPainIndex, t.pains.length - 1);
+
+      document.getElementById("bookingTitle").textContent = t.bookingTitle;
+      document.getElementById("lblFullName").textContent = t.lblFullName;
+      document.getElementById("lblAge").textContent = t.lblAge;
+      document.getElementById("lblPainSelect").textContent = t.lblPainSelect;
+      document.getElementById("lblSurgery").textContent = t.lblSurgery;
+      document.getElementById("lblHeart").textContent = t.lblHeart;
+      document.getElementById("lblBpDiabetes").textContent = t.lblBpDiabetes;
+      document.getElementById("lblNotes").textContent = t.lblNotes;
+      document.getElementById("qNotes").placeholder = t.notesPlaceholder;
+
+      fillSelectByIndex(document.getElementById("qSurgery"), t.yesNoOptions);
+      fillSelectByIndex(document.getElementById("qHeart"), t.yesNoOptions);
+      fillSelectByIndex(document.getElementById("qBpDiabetes"), t.yesNoOptions);
+
+      document.getElementById("submitBtn").textContent = t.submitBtn;
+      document.getElementById("submitWaBothBtn").textContent = t.submitWaBothBtn;
+      document.getElementById("sendWa1").textContent = t.sendWa1;
+      document.getElementById("sendWa2").textContent = t.sendWa2;
+      document.getElementById("contactTitle").textContent = t.contactTitle;
+      document.getElementById("waPromptNote").textContent = t.waPromptNote;
+      document.getElementById("waBtn1").textContent = t.waBtn1;
+      document.getElementById("waBtn2").textContent = t.waBtn2;
+      document.getElementById("copyPhoneBtn").textContent = t.copyPhoneBtn;
+      document.getElementById("footerText").textContent = t.footerText;
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const isActive = btn.dataset.lang === currentLang;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+
+      if (lastSummary) {
+        lastSummary = getFormSummary();
+        document.getElementById("bookingConfirm").textContent = lastSummary;
+        updateWaLinks(lastSummary);
+      }
+    }
+
+    document.getElementById("langBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".lang-btn");
+      if (!btn) return;
+      currentLang = btn.dataset.lang;
+      renderPage();
+    });
+
+    document.getElementById("copyPhoneBtn").addEventListener("click", async () => {
+      const t = DATA[currentLang] || DATA.ku;
+      try { await navigator.clipboard.writeText(PHONES.join(" - ")); } catch (_) {}
+      const btn = document.getElementById("copyPhoneBtn");
+      const prev = btn.textContent;
+      btn.textContent = t.copiedMsg;
+      setTimeout(() => { btn.textContent = prev; }, 2000);
+    });
+
+    function saveAndPrepareWhatsApp() {
+      lastSummary = getFormSummary();
+      const box = document.getElementById("bookingConfirm");
+      box.style.display = "block";
+      box.textContent = lastSummary;
+      updateWaLinks(lastSummary);
+      document.getElementById("dualWaBox").style.display = "flex";
+    }
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      saveAndPrepareWhatsApp();
+    });
+
+    document.getElementById("submitWaBothBtn").addEventListener("click", async () => {
+      const form = document.getElementById("bookingForm");
+      if (!form.reportValidity()) return;
+      saveAndPrepareWhatsApp();
+
+      try { await navigator.clipboard.writeText(lastSummary); } catch (_) {}
+
+      const url1 = WA_BASE_1 + `?text=${encodeURIComponent(lastSummary)}`;
+      const url2 = WA_BASE_2 + `?text=${encodeURIComponent(lastSummary)}`;
+      window.open(url1, "_blank", "noopener,noreferrer");
+      setTimeout(() => {
+        window.open(url2, "_blank", "noopener,noreferrer");
+      }, 350);
+    });
+
+    renderPage();
+  </script>
+</body>
+</html>
